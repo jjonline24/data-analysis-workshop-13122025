@@ -37,9 +37,11 @@
             border-left: 4px solid #3b82f6;
         }
         @media print {
-            .no-print { display: none; }
-            body { background-color: white; color: black; }
-            .glass-card { border: 1px solid #ccc; background: white; backdrop-filter: none; }
+            .no-print { display: none !important; }
+            body { background-color: white; color: black; padding: 0; }
+            .glass-card { border: 1px solid #ddd; background: white; backdrop-filter: none; color: black; margin-bottom: 20px; }
+            .header-gradient { -webkit-text-fill-color: black; color: black; }
+            canvas { max-width: 100% !important; height: auto !important; }
         }
     </style>
 </head>
@@ -47,50 +49,55 @@
 
     <!-- Header Section -->
     <header class="max-w-7xl mx-auto mb-10">
-        <h1 class="text-4xl font-bold header-gradient mb-2">Workshop 18: Sales Analytics Dashboard</h1>
-        <p class="text-slate-400">ระบบวิเคราะห์ข้อมูลการขายอัจฉริยะ รองรับการประมวลผล CSV หลายไฟล์พร้อมกัน</p>
+        <h1 class="text-4xl font-bold header-gradient mb-2 text-center md:text-left">Workshop 18: Sales Analytics Dashboard</h1>
+        <p class="text-slate-400 text-center md:text-left">ระบบวิเคราะห์ข้อมูลการขายอัจฉริยะ รองรับการประมวลผล CSV หลายไฟล์พร้อมกัน</p>
     </header>
 
-    <!-- Project Goals & Layout Section (Workshop 3 Style) -->
+    <!-- Project Goals & Layout Section -->
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
         <div class="glass-card p-6 info-column">
             <h3 class="text-blue-400 font-semibold mb-3 flex items-center">
-                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="List-bullet" /></svg>
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
                 สิ่งที่ต้องทำ (Tasks)
             </h3>
-            <ul class="text-sm text-slate-300 space-y-2">
-                <li>• พัฒนา Dashboard ด้วย HTML/JS ไฟล์เดียว</li>
-                <li>• รวมข้อมูลจากไฟล์ CSV หลายแหล่ง</li>
-                <li>• คำนวณยอดขายรวมและจำนวนธุรกรรม</li>
-                <li>• สร้าง Visualization จำแนกตามหมวดหมู่และภูมิภาค</li>
+            <ul class="text-sm text-slate-300 space-y-2 leading-relaxed">
+                <li>• รวบรวมข้อมูล CSV จากหลายไฟล์แบบ Real-time</li>
+                <li>• ประมวลผลและทำความสะอาดข้อมูล (Data Cleaning)</li>
+                <li>• คำนวณ Key Metrics (Total Sales & Txn Count)</li>
+                <li>• สร้าง Dashboard สรุปผลแบบ Interactive</li>
             </ul>
         </div>
         <div class="glass-card p-6 border-l-4 border-purple-500">
             <h3 class="text-purple-400 font-semibold mb-3 flex items-center">
-                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                 การวิเคราะห์ (Analysis)
             </h3>
-            <p class="text-sm text-slate-300">ใช้ PapaParse ในการรวบรวม Data Stream และประมวลผลข้อมูลเชิงสถิติ (Categorical & Regional Analysis) เพื่อหาข้อค้นพบสำคัญจากการขาย</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                ทำการวิเคราะห์ยอดขายจำแนกตามรายสินค้า (Category) เพื่อหาจุดแข็งของผลิตภัณฑ์ และจำแนกตามภูมิภาค (Region) เพื่อระบุกลุ่มลูกค้าหลัก พร้อมทั้งคำนวณหาค่าเฉลี่ยรายวัน
+            </p>
         </div>
         <div class="glass-card p-6 border-l-4 border-emerald-500">
             <h3 class="text-emerald-400 font-semibold mb-3 flex items-center">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
                 ผลลัพธ์ (Deliverables)
             </h3>
-            <p class="text-sm text-slate-300">รายงานรูปแบบ Interactive Dashboard พร้อมระบบสรุปใจความสำคัญอัตโนมัติ และฟังก์ชันการส่งออกรายงานเป็นไฟล์ CSV และ PDF</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Interactive Dashboard ที่สามารถ Export เป็น CSV เพื่อใช้งานต่อ หรือพิมพ์เป็นรายงานรูปแบบกระดาษ (PDF/Print) ที่จัดฟอร์แมตให้อ่านง่าย
+            </p>
         </div>
     </div>
 
-    <!-- Data Import Section (Method 2 style from Workshop 3) -->
+    <!-- Data Import Section -->
     <section class="max-w-7xl mx-auto mb-10 no-print">
         <div class="glass-card p-8 text-center border-dashed border-2 border-slate-700">
-            <h2 class="text-xl font-medium mb-4">อัปโหลดไฟล์ข้อมูล CSV (Multiple Files)</h2>
+            <h2 class="text-xl font-medium mb-4">อัปโหลดไฟล์ข้อมูล CSV (ได้หลายไฟล์พร้อมกัน)</h2>
             <div class="flex flex-col items-center">
                 <input type="file" id="csvFileInput" multiple accept=".csv" class="hidden">
                 <label for="csvFileInput" class="btn-primary px-8 py-3 rounded-full cursor-pointer font-medium inline-flex items-center">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
-                    คลิกเพื่อเลือกไฟล์ CSV
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                    เลือกไฟล์ CSV ของคุณ
                 </label>
+                <p id="fileStatus" class="mt-3 text-sm text-slate-400 italic">พร้อมใช้งาน (ขณะนี้แสดง Mock Data 10 รายการ)</p>
             </div>
         </div>
     </section>
@@ -100,79 +107,81 @@
         
         <!-- Scorecards -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="glass-card p-6 flex items-center space-x-4">
+            <div class="glass-card p-6 flex items-center space-x-6 border-b-2 border-blue-500/30">
                 <div class="p-4 bg-blue-500/20 rounded-2xl text-blue-400">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div>
-                    <p class="text-slate-400 text-sm">ยอดขายรวม (Total Sales)</p>
-                    <h2 id="totalSales" class="text-3xl font-bold text-white">฿0.00</h2>
+                    <p class="text-slate-400 text-sm font-medium uppercase tracking-wider">ยอดขายรวมทั้งหมด</p>
+                    <h2 id="totalSales" class="text-4xl font-bold text-white mt-1">฿0.00</h2>
                 </div>
             </div>
-            <div class="glass-card p-6 flex items-center space-x-4">
+            <div class="glass-card p-6 flex items-center space-x-6 border-b-2 border-purple-500/30">
                 <div class="p-4 bg-purple-500/20 rounded-2xl text-purple-400">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
                 </div>
                 <div>
-                    <p class="text-slate-400 text-sm">จำนวนรายการ (Transactions)</p>
-                    <h2 id="txnCount" class="text-3xl font-bold text-white">0</h2>
+                    <p class="text-slate-400 text-sm font-medium uppercase tracking-wider">จำนวนธุรกรรม (Transactions)</p>
+                    <h2 id="txnCount" class="text-4xl font-bold text-white mt-1">0</h2>
                 </div>
             </div>
         </div>
 
         <!-- Charts Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="glass-card p-6">
                 <h3 class="text-lg font-medium mb-6 flex items-center">
                     <span class="w-2 h-6 bg-blue-500 rounded-full mr-3"></span>
-                    ยอดขายตามหมวดหมู่ (Category Sales)
+                    ยอดขายจำแนกตามหมวดหมู่ (Category Sales)
                 </h3>
-                <div class="h-64">
+                <div class="relative h-72">
                     <canvas id="categoryChart"></canvas>
                 </div>
             </div>
             <div class="glass-card p-6">
                 <h3 class="text-lg font-medium mb-6 flex items-center">
                     <span class="w-2 h-6 bg-purple-500 rounded-full mr-3"></span>
-                    สัดส่วนตามภูมิภาค (Region Share)
+                    สัดส่วนรายได้ตามภูมิภาค (Region Contribution)
                 </h3>
-                <div class="h-64">
+                <div class="relative h-72">
                     <canvas id="regionChart"></canvas>
                 </div>
             </div>
         </div>
 
-        <!-- Summary & Insights Section -->
-        <div class="glass-card p-8">
+        <!-- Summary & Insights -->
+        <div class="glass-card p-8 border-t border-slate-700">
             <h3 class="text-xl font-semibold mb-6 flex items-center border-b border-slate-700 pb-4">
                 <svg class="w-6 h-6 mr-2 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
                 สรุปผลการวิเคราะห์ (Summary & Insights)
             </h3>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div>
-                    <h4 class="text-slate-400 uppercase text-xs font-bold tracking-widest mb-4">ข้อค้นพบหลัก (Key Findings)</h4>
-                    <div id="keyFindings" class="space-y-4 text-slate-200">
-                        <!-- Dynamic Findings -->
-                        <p class="text-sm italic text-slate-500">รอการประมวลผลข้อมูล...</p>
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-slate-400 uppercase text-xs font-bold tracking-widest mb-4">ข้อค้นพบหลัก (Key Findings)</h4>
+                        <div id="keyFindings" class="space-y-4 text-slate-200">
+                            <!-- JS Inject -->
+                            <p class="text-sm italic text-slate-500 animate-pulse">กำลังประมวลผลข้อมูล...</p>
+                        </div>
                     </div>
                 </div>
-                <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
-                    <h4 class="text-slate-400 uppercase text-xs font-bold tracking-widest mb-4">Auto-Summary</h4>
-                    <div id="autoSummary" class="text-slate-300 leading-relaxed">
-                        ระบบจะวิเคราะห์สินค้าขายดีและแนวโน้มเมื่ออัปโหลดข้อมูลสำเร็จ
+                <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50">
+                    <h4 class="text-slate-400 uppercase text-xs font-bold tracking-widest mb-4">บทวิเคราะห์อัตโนมัติ (Auto-Summary)</h4>
+                    <div id="autoSummary" class="text-slate-300 leading-relaxed text-sm md:text-base">
+                        อัปโหลดไฟล์เพื่อเริ่มการวิเคราะห์เชิงลึก
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Footer Buttons -->
-        <div class="flex flex-wrap justify-center gap-4 py-10 no-print">
-            <button id="exportCsvBtn" class="bg-slate-700 hover:bg-slate-600 px-6 py-3 rounded-xl font-medium flex items-center transition-colors">
-                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+        <!-- Footer Actions -->
+        <div class="flex flex-col md:flex-row justify-center items-center gap-4 py-10 no-print border-t border-slate-800">
+            <button id="exportCsvBtn" class="w-full md:w-auto bg-slate-700 hover:bg-slate-600 px-8 py-3 rounded-xl font-medium flex items-center justify-center transition-all">
+                <svg class="w-5 h-5 mr-2 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                 Export CSV
             </button>
-            <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-500 px-6 py-3 rounded-xl font-medium flex items-center transition-colors">
+            <button onclick="window.print()" class="w-full md:w-auto bg-indigo-600 hover:bg-indigo-500 px-8 py-3 rounded-xl font-medium flex items-center justify-center transition-all shadow-lg shadow-indigo-500/20">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
                 Print Report
             </button>
@@ -180,7 +189,7 @@
     </main>
 
     <script>
-        // --- Mock Data (10 Rows for Layout Preview) ---
+        // --- Mock Data 10 Rows for Layout ---
         const initialMockData = `TXN-01991,10/04/2024,C-0001,Electronics,15000.0,Bangkok
 TXN-01992,11/04/2024,C-0002,Sports,5000.0,Chonburi
 TXN-01993,12/04/2024,C-0003,Home,8500.0,Phuket
@@ -196,16 +205,13 @@ TXN-02000,04/10/2024,C-0903,Electronics,49601.0,Chonburi`;
         let categoryChart, regionChart;
 
         window.onload = () => {
-            // Initial render with mock data
-            const parsedMock = Papa.parse(initialMockData, { header: false }).data.map(row => ({
-                txnId: row[0],
-                date: row[1],
-                custId: row[2],
-                category: row[3],
-                sales: parseFloat(row[4]),
-                region: row[5]
-            }));
-            processData(parsedMock);
+            // Load initial mock data
+            Papa.parse(initialMockData, {
+                complete: (results) => {
+                    const cleanData = parseRawRows(results.data);
+                    processData(cleanData);
+                }
+            });
         };
 
         // File Selection Logic
@@ -213,75 +219,105 @@ TXN-02000,04/10/2024,C-0903,Electronics,49601.0,Chonburi`;
             const files = e.target.files;
             if (files.length === 0) return;
 
-            let loadedFiles = 0;
-            let mergedRows = [];
-            
-            document.getElementById('fileStatus').innerText = `กำลังอ่านไฟล์ ${files.length} รายการ...`;
+            let loadedCount = 0;
+            let combinedRows = [];
+            document.getElementById('fileStatus').innerText = `กำลังประมวลผลไฟล์ ${files.length} รายการ...`;
 
             Array.from(files).forEach(file => {
                 Papa.parse(file, {
-                    header: false,
                     skipEmptyLines: true,
                     complete: function(results) {
-                        const rows = results.data.map(row => ({
-                            txnId: row[0],
-                            date: row[1],
-                            custId: row[2],
-                            category: row[3],
-                            sales: parseFloat(row[4]) || 0,
-                            region: row[5]
-                        }));
-                        mergedRows = mergedRows.concat(rows);
-                        loadedFiles++;
+                        const parsed = parseRawRows(results.data);
+                        combinedRows = combinedRows.concat(parsed);
+                        loadedCount++;
 
-                        if (loadedFiles === files.length) {
-                            processData(mergedRows);
-                            document.getElementById('fileStatus').innerText = `อัปโหลดสำเร็จ! ประมวลผล ${mergedRows.length} รายการ`;
+                        if (loadedCount === files.length) {
+                            processData(combinedRows);
+                            document.getElementById('fileStatus').innerText = `อัปโหลดสำเร็จ! รวมทั้งหมด ${combinedRows.length} รายการ`;
                         }
+                    },
+                    error: function(err) {
+                        console.error("Error parsing file:", err);
+                        alert("พบข้อผิดพลาดในการอ่านไฟล์ CSV");
                     }
                 });
             });
         });
 
-        // Core Data Processing
-        function processData(data) {
-            allData = data;
+        // Helper to parse rows and skip headers if exist
+        function parseRawRows(rows) {
+            if (!rows || rows.length === 0) return [];
             
-            // Calculate Stats
-            const totalSales = data.reduce((sum, row) => sum + row.sales, 0);
-            const txnTotal = data.length;
-
-            document.getElementById('totalSales').innerText = `฿${totalSales.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
-            document.getElementById('txnCount').innerText = txnTotal.toLocaleString();
-
-            // Aggregate Charts
-            const catMap = {};
-            const regionMap = {};
-
-            data.forEach(row => {
-                catMap[row.category] = (catMap[row.category] || 0) + row.sales;
-                regionMap[row.region] = (regionMap[row.region] || 0) + 1;
-            });
-
-            updateCharts(catMap, regionMap);
-            generateInsights(data, catMap, regionMap, totalSales);
+            return rows.filter(row => {
+                // Skip if it's a header row or empty
+                if (row.length < 5) return false;
+                const salesVal = row[4] ? String(row[4]).trim() : "";
+                // If the sales column is not a number (e.g., contains 'Sales' or 'ยอดขาย'), it's a header
+                return !isNaN(parseFloat(salesVal.replace(/,/g, '')));
+            }).map(row => ({
+                txnId: (row[0] || "").trim(),
+                date: (row[1] || "").trim(),
+                custId: (row[2] || "").trim(),
+                category: (row[3] || "Unknown").trim(),
+                sales: parseFloat(String(row[4]).replace(/,/g, '')) || 0,
+                region: (row[5] || "N/A").trim()
+            }));
         }
 
-        // Visualization
-        function updateCharts(catData, regionData) {
+        // Main Data Processing
+        function processData(data) {
+            allData = data;
+            if (data.length === 0) {
+                resetUI();
+                return;
+            }
+            
+            // Calculate Key Metrics
+            const totalSales = data.reduce((sum, row) => sum + row.sales, 0);
+            const totalTxn = data.length;
+
+            document.getElementById('totalSales').innerText = `฿${totalSales.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById('txnCount').innerText = totalTxn.toLocaleString();
+
+            // Aggregate Data for Charts
+            const catSummary = {};
+            const regionSummary = {};
+
+            data.forEach(item => {
+                catSummary[item.category] = (catSummary[item.category] || 0) + item.sales;
+                regionSummary[item.region] = (regionSummary[item.region] || 0) + 1;
+            });
+
+            renderCharts(catSummary, regionSummary);
+            updateInsights(data, catSummary, regionSummary, totalSales);
+        }
+
+        function resetUI() {
+            document.getElementById('totalSales').innerText = "฿0.00";
+            document.getElementById('txnCount').innerText = "0";
+            document.getElementById('keyFindings').innerHTML = `<p class="text-sm italic text-slate-500">ไม่พบข้อมูล</p>`;
+            document.getElementById('autoSummary').innerText = "โปรดตรวจสอบไฟล์ CSV ของคุณ";
+        }
+
+        // Chart Rendering
+        function renderCharts(catData, regionData) {
             if (categoryChart) categoryChart.destroy();
             if (regionChart) regionChart.destroy();
+
+            // Sort Categories by sales
+            const sortedCats = Object.entries(catData).sort((a,b) => b[1] - a[1]);
 
             const ctx1 = document.getElementById('categoryChart').getContext('2d');
             categoryChart = new Chart(ctx1, {
                 type: 'bar',
                 data: {
-                    labels: Object.keys(catData),
+                    labels: sortedCats.map(x => x[0]),
                     datasets: [{
-                        label: 'ยอดขายรายหมวดหมู่',
-                        data: Object.values(catData),
-                        backgroundColor: '#3b82f6',
-                        borderRadius: 8
+                        label: 'ยอดขาย (บาท)',
+                        data: sortedCats.map(x => x[1]),
+                        backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                        hoverBackgroundColor: 'rgba(59, 130, 246, 1)',
+                        borderRadius: 6
                     }]
                 },
                 options: {
@@ -289,8 +325,15 @@ TXN-02000,04/10/2024,C-0903,Electronics,49601.0,Chonburi`;
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } },
-                        x: { grid: { display: false } }
+                        y: { 
+                            beginAtZero: true, 
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#94a3b8', font: { size: 10 } }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { color: '#94a3b8', font: { size: 11 } }
+                        }
                     }
                 }
             });
@@ -302,62 +345,57 @@ TXN-02000,04/10/2024,C-0903,Electronics,49601.0,Chonburi`;
                     labels: Object.keys(regionData),
                     datasets: [{
                         data: Object.values(regionData),
-                        backgroundColor: ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#ef4444'],
-                        borderWidth: 0,
-                        hoverOffset: 20
+                        backgroundColor: ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#ef4444', '#06b6d4'],
+                        borderWidth: 2,
+                        borderColor: '#1e293b'
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { position: 'bottom', labels: { color: '#94a3b8', padding: 20 } }
+                        legend: { position: 'right', labels: { color: '#cbd5e1', padding: 20, font: { size: 12 } } }
                     },
-                    cutout: '70%'
+                    cutout: '65%'
                 }
             });
         }
 
-        // Logic for Insights & Auto-Summary
-        function generateInsights(data, catMap, regionMap, total) {
-            const topCategory = Object.keys(catMap).reduce((a, b) => catMap[a] > catMap[b] ? a : b);
-            const topRegion = Object.keys(regionMap).reduce((a, b) => regionMap[a] > regionMap[b] ? a : b);
-            const avgSales = total / data.length;
+        // Insights Logic
+        function updateInsights(data, catMap, regionMap, total) {
+            const topCat = Object.keys(catMap).reduce((a, b) => catMap[a] > catMap[b] ? a : b);
+            const topReg = Object.keys(regionMap).reduce((a, b) => regionMap[a] > regionMap[b] ? a : b);
+            const avg = total / data.length;
 
-            // Update Key Findings
-            const findingsHtml = `
-                <div class="flex items-start">
-                    <span class="bg-blue-500 w-2 h-2 rounded-full mt-1.5 mr-3 flex-shrink-0"></span>
-                    <p>กลุ่มสินค้า <strong class="text-blue-400">${topCategory}</strong> ครองสัดส่วนรายได้สูงสุด</p>
+            const findings = [
+                { color: 'blue', text: `หมวดหมู่ที่ทำรายได้สูงสุดคือ <strong class="text-blue-400">${topCat}</strong> ด้วยมูลค่า ฿${catMap[topCat].toLocaleString()}` },
+                { color: 'purple', text: `ภูมิภาคที่มีปริมาณธุรกรรมหนาแน่นที่สุดคือ <strong class="text-purple-400">${topReg}</strong> (${regionMap[topReg]} รายการ)` },
+                { color: 'emerald', text: `ค่าเฉลี่ยยอดขายต่อรายการ (AOV) อยู่ที่ <strong class="text-emerald-400">฿${avg.toFixed(2).toLocaleString()}</strong>` }
+            ];
+
+            document.getElementById('keyFindings').innerHTML = findings.map(f => `
+                <div class="flex items-start bg-slate-800/20 p-3 rounded-lg border border-slate-700/30">
+                    <span class="bg-${f.color}-500 w-2 h-2 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                    <p class="text-sm md:text-base">${f.text}</p>
                 </div>
-                <div class="flex items-start">
-                    <span class="bg-purple-500 w-2 h-2 rounded-full mt-1.5 mr-3 flex-shrink-0"></span>
-                    <p>พื้นที่ <strong class="text-purple-400">${topRegion}</strong> มีปริมาณธุรกรรมเกิดขึ้นมากที่สุด</p>
-                </div>
-                <div class="flex items-start">
-                    <span class="bg-emerald-500 w-2 h-2 rounded-full mt-1.5 mr-3 flex-shrink-0"></span>
-                    <p>ค่าเฉลี่ยต่อบิลอยู่ที่ <strong class="text-emerald-400">฿${avgSales.toFixed(2)}</strong></p>
-                </div>
+            `).join('');
+
+            document.getElementById('autoSummary').innerHTML = `
+                <p>จากการประมวลผลข้อมูลจำนวน <strong>${data.length.toLocaleString()}</strong> รายการ พบว่าสัดส่วนยอดขายหลักมาจากกลุ่ม <strong>${topCat}</strong> 
+                โดยมีแนวโน้มการเติบโตที่ดีในพื้นที่ <strong>${topReg}</strong></p>
+                <p class="mt-3">ข้อเสนอแนะ: ควรพิจารณาขยายคลังสินค้าหรือฐานการตลาดในพื้นที่ ${topReg} เพิ่มเติม และจัดโปรโมชั่นร่วมสำหรับกลุ่มสินค้า ${topCat} เพื่อเพิ่มมูลค่า AOV ให้สูงขึ้นกว่าเดิม</p>
             `;
-            document.getElementById('keyFindings').innerHTML = findingsHtml;
-
-            // Update Auto Summary
-            document.getElementById('autoSummary').innerText = `จากการวิเคราะห์ข้อมูลพบว่า ธุรกิจมีความแข็งแกร่งในด้านสินค้ากลุ่ม ${topCategory} ซึ่งเป็นตัวขับเคลื่อนรายได้หลัก โดยเฉพาะในพื้นที่ ${topRegion} ที่มีการขยายตัวสูงสุด แนะนำให้เน้นการทำโปรโมชั่นในหมวดหมู่อื่นๆ เพื่อกระจายความเสี่ยงของรายได้`;
         }
 
-        // Export Functionality
+        // CSV Export
         document.getElementById('exportCsvBtn').addEventListener('click', () => {
             if (allData.length === 0) return alert("ไม่มีข้อมูลสำหรับการส่งออก");
             const csv = Papa.unparse(allData);
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement("a");
-            const url = URL.createObjectURL(blob);
-            link.setAttribute("href", url);
-            link.setAttribute("download", "sales_report_export.csv");
-            link.style.visibility = 'hidden';
-            document.body.appendChild(link);
+            link.href = URL.createObjectURL(blob);
+            link.download = `Sales_Analysis_${new Date().toLocaleDateString()}.csv`;
             link.click();
-            document.body.removeChild(link);
         });
     </script>
 </body>
